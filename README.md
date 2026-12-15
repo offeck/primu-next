@@ -1,4 +1,4 @@
-# PRIMU View Slots
+# PRIMU-Next
 
 We study how training views help predict errors in novel views rendered with 3D Gaussian splatting. Each Gaussian stores up to eight observations ranked by viewing direction. Each slot holds one rank, so the closest observation can come from a different camera for each Gaussian. This is an independent extension of [PRIMU](https://github.com/Thomas-Gottwald/PRIMU).
 
