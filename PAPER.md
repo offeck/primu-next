@@ -36,7 +36,7 @@ An exploratory two-sided sign-flip test over all 512 sign assignments to paired 
 
 ## Mechanism and limitations
 
-Replacing the eight weighted error maps by their sum leaves 38 maps, with all validity, angle and coverage maps unchanged. On Room, this increases AUSE from 0.2537 to 0.2723. The nine-scene matched contrast is pending. Other controls retain only the eight new residuals, only the new context, or change source opacity. A further control could permute observation ranks independently per Gaussian while preserving each observation's fields.
+Replacing the eight weighted error maps by their sum leaves 38 maps, with all validity, angle and coverage maps unchanged. On Room, this increases AUSE from 0.2537 to 0.2723. In a follow-up run, mean AUSE across nine scenes was 0.3004 with pooling and 0.2931 with separate errors. Other controls retain only the eight new residuals, only the new context, or change source opacity. A further control could permute observation ranks independently per Gaussian while preserving each observation's fields.
 
 [Conformal Uncertainty Calibration for 3D Gaussian Splatting](https://arxiv.org/html/2612.15426v1) reports 0.320 / 0.320 for its method after conformal calibration and 0.421 / 0.210 for PRIMU* on Mip-NeRF 360. Its baseline differs from ours and the original paper's. A fair ranking would require matched reconstructions, calibration budgets, camera splits, masks and metrics. Error ranking alone does not establish calibrated interval coverage.
 
@@ -65,4 +65,4 @@ The strongest current evidence is a consistent improvement in RGB error ranking 
 
 ## Follow-up experiments
 
-The [interim analysis](EXTENSION.md) reports the lightweight model, timing breakdown and paired Counter acquisition study. It uses a separate run and preserves the original study above.
+The [follow-up analysis](EXTENSION.md) reports the lightweight model, timing breakdown and paired Counter acquisition study. It uses a separate run and preserves the original study above.

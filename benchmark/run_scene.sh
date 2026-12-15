@@ -29,7 +29,7 @@ python "$here/patch_sh4.py" --parity
 prepare=prepare_more
 evaluate=priority
 device=cpu
-if [[ "${PROFILE:-0}" == 1 ]]; then
+if [[ "${PROFILE:-0}" == 1 || "${PROFILE:-0}" == compact ]]; then
   evaluate=profile_eval
 elif [[ "$scene" == room ]]; then
   prepare=prepare
@@ -38,6 +38,7 @@ elif [[ "$scene" == room ]]; then
 fi
 python "$here/$prepare.py" "$scene"
 extract=features
-if [[ "${PROFILE:-0}" == 1 ]]; then extract=profile_features; fi
+if [[ "${PROFILE:-0}" == 1 || "${PROFILE:-0}" == compact ]]; then extract=profile_features; fi
 python "$here/$extract.py" -m "$WORK/model" --source_path "$WORK/data" --images "$images" --data_device "$device" -r 1 --eval
+if [[ "${PROFILE:-0}" == compact ]]; then evaluate=compact/profile_eval; fi
 python "$here/$evaluate.py" "$WORK/model"

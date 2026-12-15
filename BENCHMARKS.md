@@ -4,12 +4,12 @@ Snapshot on 15 December 2026. A submitted experiment has no score until its resu
 
 | Paper tables | Population and outcome | Evidence here | Missing for a full row |
 |---|---|---|---|
-| 1 | Mip-NeRF 360 RGB, nine scenes | Four methods complete. Eight scenes complete in the nine-arm follow-up. | Verify checkpoint and calibration correspondence. Measure our own PSNR, SSIM, LPIPS on the frozen reconstruction. |
-| 1 | LLFF RGB, eight scenes | Horns submitted with automatic 1600-pixel width cap | Seven more scenes and verified splits |
-| 1, 2 | LF RGB and depth, four scenes | Basket submitted with full training views and half resolution | Three more scenes and depth alignment checks |
-| 3 | LF and eleven TUM scenes, full scene and object, RGB and depth | [Africa full-view calibration pilot](benchmark/multical/README.md) prepared. No comparable aggregate. | Gaussian Grouping reconstructions, camera indices, valid-depth masks, object IDs, linear and boosted regressors, single and joint calibration |
+| 1 | Mip-NeRF 360 RGB, nine scenes | Four methods complete. Nine scenes complete in the nine-arm follow-up. | Verify checkpoint and calibration correspondence. Measure our own PSNR, SSIM, LPIPS on the frozen reconstruction. |
+| 1 | LLFF RGB, eight scenes | Horns pilot complete with automatic 1600-pixel width cap | Seven more scenes and verified splits |
+| 1, 2 | LF RGB and depth, four scenes | Basket pilot complete with full training views and half resolution | Three more scenes and depth alignment checks |
+| 3 | LF and eleven TUM scenes, full scene and object, RGB and depth | [Africa full-view calibration pilot](benchmark/multical/README.md) completed. No comparable aggregate. | Gaussian Grouping reconstructions, camera indices, valid-depth masks, object IDs, linear and boosted regressors, single and joint calibration |
 | 4, 5 | Feature subsets for full scenes and objects | Separate Mip-NeRF ablations only | Reproduce 13, 9a–c and 6a–c controls in their settings |
-| 6 | Mip-NeRF 360 active view selection | Paired Counter pilot complete, hybrid comparison prepared | Eight remaining scenes, repeated seeds and final PSNR, SSIM and LPIPS |
+| 6 | Mip-NeRF 360 active view selection | Paired Counter pilot complete, hybrid comparison complete | Eight remaining scenes, repeated seeds and final PSNR, SSIM and LPIPS |
 | 7 | Background-only evaluation | Pending | Matched background labels and calibration views |
 | 8 | Cross-scene transfer | Earlier exploratory transfer tests use a different protocol | Match source and target scene pairs, masks, calibration, targets and depth units |
 

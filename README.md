@@ -1,10 +1,14 @@
 # View-specific error features for PRIMU*
 
-[Eight-scene ablations and hybrid camera selection](EXTENSION.md) · [Follow-up results](results/profile_summary.csv)
+[Nine-scene ablations and hybrid camera selection](EXTENSION.md) · [Follow-up results](results/profile_summary.csv)
 
 [Working paper](PAPER.md) · [Benchmark coverage](BENCHMARKS.md) · [Cost and robustness analysis](analyze.py)
 
 **Does combining training observations hide useful information about where a new render will be wrong?** We tested this question on all nine Mip-NeRF 360 scenes. Keeping eight ranked observations per Gaussian reduced mean AUSE by **25.9%** relative to our reproduction of PRIMU*. The improvement held in every scene and in 34 of 36 calibration folds.
+
+## Compact extension
+
+The [nine-scene ablation](EXTENSION.md) found that adding just eight weighted residual maps reduced mean AUSE from 0.3944 to 0.2846 and improved 35 of 36 calibration folds. The [13, 14 and 21 map experiment](benchmark/compact/README.md) tests whether pooling these residuals loses information across three datasets. The table below describes the earlier run, with its own matched baseline.
 
 ## Main results
 
