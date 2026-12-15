@@ -1,4 +1,6 @@
-# View-specific error features for PRIMU*
+# PRIMU View Slots
+
+We study how training views help predict errors in novel views rendered with 3D Gaussian splatting. Each Gaussian stores up to eight observations ranked by viewing direction. Each slot holds one rank, so the closest observation can come from a different camera for each Gaussian. This is an independent extension of [PRIMU](https://github.com/Thomas-Gottwald/PRIMU).
 
 [Nine-scene ablations and hybrid camera selection](EXTENSION.md) · [Follow-up results](results/profile_summary.csv)
 
@@ -8,7 +10,17 @@
 
 ## Compact extension
 
-The [nine-scene ablation](EXTENSION.md) found that adding just eight weighted residual maps reduced mean AUSE from 0.3944 to 0.2846 and improved 35 of 36 calibration folds. The [13, 14 and 21 map experiment](benchmark/compact/README.md) tests whether pooling these residuals loses information across three datasets. The table below describes the earlier run, with its own matched baseline.
+The [nine-scene ablation](EXTENSION.md) found that adding just eight weighted residual maps reduced mean AUSE from 0.3944 to 0.2846 and improved 35 of 36 calibration folds. The [13, 14 and 21 map experiment](benchmark/compact/README.md) tests whether pooling these residuals loses information across three datasets. The 14-map model adds their weighted sum to PRIMU*. The 21-map model keeps all eight contributions separate.
+
+### Preliminary compact results
+
+| Scene and target | PRIMU* (13) AUSE ↓ | Pooled (14) AUSE ↓ | Separate (21) AUSE ↓ |
+|---|---:|---:|---:|
+| LLFF Fern RGB | 0.2324 | **0.1881** | 0.2027 |
+| LF Africa RGB | 0.3176 | 0.2454 | **0.2284** |
+| LF Africa depth | 0.2072 | **0.2051** | 0.2117 |
+
+[Scene measurements and regressor timings](results/compact_partial.csv) cover two of 21 planned scenes. The depth comparison is provisional pending a check of reference alignment. These rows are individual scenes. The nine-scene results below come from an earlier experiment with its own matched baseline.
 
 ## Main results
 
@@ -53,7 +65,7 @@ For extraction and training, see [GPU reproduction instructions](benchmark/READM
 
 ## What the comparison establishes
 
-On Room, the 38-map model pooled eight weighted errors into a single feature. Keeping them separate lowered AUSE from 0.2723 to 0.2537 with the same observation context. This **6.8% reduction** gives a more specific test of pooling than the 13-to-45 comparison, which also adds viewing context. We tested this matched pooling comparison only on Room under the final protocol.
+On Room, the 38-map model pooled eight weighted errors into a single feature. Keeping them separate lowered AUSE from 0.2723 to 0.2537 with the same observation context. This **6.8% reduction** gives a more specific test of pooling than the 13-to-45 comparison, which also adds viewing context. We tested this matched pooling comparison only on Room in the initial study. The [follow-up](EXTENSION.md) covers all nine scenes.
 
 Table 1 of the [PRIMU paper](https://arxiv.org/abs/2508.02443v2) reports 0.378 AUSE and 0.236 Pearson for PRIMU* on Mip-NeRF 360. We use our matched reproduction for all percentages because exact checkpoint and calibration identity with the paper is unconfirmed. The paper's multi-view study on LF and TUM fits a regressor jointly on several calibration images. Our eight views refer to source observations for each Gaussian.
 
