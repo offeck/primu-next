@@ -62,3 +62,7 @@ The paired test starts with the same four views and follows the original impleme
 ## Conclusion
 
 The strongest current evidence is a consistent improvement in RGB error ranking over a matched PRIMU* reproduction. The next tests address whether separate residuals cause the gain, whether it transfers to new scenes and depth, and whether better predictions lead to better selected views. [Benchmark ledger](BENCHMARKS.md) records the remaining comparisons.
+
+## Follow-up experiments
+
+The [interim analysis](EXTENSION.md) reports the lightweight model, timing breakdown and paired Counter acquisition study. It uses a separate run and preserves the original study above.
