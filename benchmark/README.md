@@ -42,3 +42,42 @@ The new shell wrapper replaces the original cluster scheduler and scratch setup.
 - `features.py` contains the observation cache, angular selection, feature generation and pooling consistency checks. `priority.py` evaluates four variants. `evaluate.py` adds the Room comparisons. Both use the upstream regressor and AUSE implementation. The shared utility in `primu_paired_eval.py` supplies the all-pixel diagnostic.
 
 The repository omits input images, Gaussian checkpoints, fitted trees, pixel arrays and third-party source distributions. Numerical differences can arise from library versions, sorting ties and GPU reductions.
+
+## New runs
+
+Run `python analyze.py` from the repository root for timing and scene sensitivity on the archived results. Run `PROFILE=1 bash benchmark/run_scene.sh counter upstream-primu /tmp/primu-profile` for the nine-arm experiment. This uses separate profiling scripts and keeps reference images on the host. The new GPU runs were submitted separately from this portable reproduction wrapper.
+
+For external data and active selection, use a fresh working directory per experiment. Set the following variables from the repository root after installing the dependencies above. The external runner requires Python 3.12 and LF additionally requires pycolmap 3.12.6.
+
+```bash
+export B="$PWD/benchmark" U="$PWD/upstream-primu/3dgs"
+export WORK="$(mktemp -d)"
+cd "$WORK"
+mkdir upstream
+cp "$U/PRIMU_create_feature_maps.py" upstream/
+export PYTHONPATH="$WORK/upstream:$U:$B"
+export OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=1
+python "$B/patch_sh4.py" "$WORK/upstream/PRIMU_create_feature_maps.py"
+python "$B/patch_sh4.py" --parity
+```
+
+For LLFF or LF, run one scene per fresh directory.
+
+```bash
+python "$B/external/external.py" horns "$U"
+python "$B/check_run.py" .
+```
+
+Replace horns with basket for LF. The external scripts train a fresh model, generate features, then run one-view calibration folds. The older pilots directory archives a separate Horns resolution experiment. Its LF path is obsolete and must not be used because the original filenames differ from the COLMAP metadata.
+
+For AVS use a separate fresh directory with the setup above. Data preparation also fetches the public checkpoint, but active training starts from the original COLMAP point cloud. Neither policy loads the pretrained checkpoint.
+
+```bash
+python "$B/prepare_more.py" counter
+for policy in primu slots; do
+  python "$B/avs.py" "$policy" "$U" "$WORK/data" "$WORK/avs_$policy" --images images_2 -r 1 --data_device cuda --seed 0
+done
+python "$B/check_run.py" .
+```
+
+Use images_4 for outdoor Mip-NeRF 360 scenes. The active trainer downloads perceptual metric weights. The new validator checks paired selection traces or camera labels, feature counts and timing fields. Camera-to-image correspondence and depth alignment still require independent review.
