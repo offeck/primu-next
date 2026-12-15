@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+upstream-primu/
+runs/
+*.npz
+*.ply
+*.pt
+*.pkl
+.DS_Store

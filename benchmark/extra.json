@@ -1,0 +1,38 @@
+{
+  "flowers": {
+    "cfg": {
+      "eval": true,
+      "images": "images_4",
+      "resolution": 1,
+      "sh_degree": 3,
+      "white_background": false
+    },
+    "camera_sha256": "972cfa89b17cd05d0f41faa95e696f9d7aa6099fd38ab3dba296b797a6ccbdc9",
+    "cfg_sha256": "b8062d8172126aee83849c74899bf85faa79260cc1ed570e7e7c3912e3d1a65f",
+    "roster_sha256": "ed208e50e34284b240e2c1fc2210fe2548b341919ab5c0a719cd057dbd6f43c3",
+    "count": 173,
+    "n_test": 22,
+    "n_train": 151,
+    "data": 222605201,
+    "ply": 901840636,
+    "crc": "5aaeb803"
+  },
+  "treehill": {
+    "cfg": {
+      "eval": true,
+      "images": "images_4",
+      "resolution": 1,
+      "sh_degree": 3,
+      "white_background": false
+    },
+    "camera_sha256": "7a73ae2795b71fc6a7477a19c1cc76a34b48904fc9c43ba3c2cf93413672c396",
+    "cfg_sha256": "2c9da1c0afdbf100cd09f7ff1d80c6dcd2a40ead2b8870f621c732ba6da522fb",
+    "roster_sha256": "fe78369926527ef087aa2d051b649ab17a8317a2e4218b0b383e804d0dfc07ee",
+    "count": 141,
+    "n_test": 18,
+    "n_train": 123,
+    "data": 167656354,
+    "ply": 938374260,
+    "crc": "a9916ad2"
+  }
+}

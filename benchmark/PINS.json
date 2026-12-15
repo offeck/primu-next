@@ -1,0 +1,207 @@
+{
+  "garden": {
+    "cfg": {
+      "eval": true,
+      "images": "images_4",
+      "resolution": 1,
+      "sh_degree": 3,
+      "white_background": false
+    },
+    "camera_sha256": "60986440d8fdc73b9e8e2493a9b745016e20bf5275963f1c49ee64f8e616a391",
+    "cfg_sha256": "c10056309011a917114b238907d1c8fdf550a903481ba83de905bc6d9cb99d1a",
+    "roster_sha256": "409e34364164a13336ad4df0b4195c2c9e083741303037c2d9c44eb26599fffe",
+    "count": 185,
+    "n_test": 24,
+    "n_train": 161,
+    "dimensions": [
+      [
+        5187,
+        3361
+      ]
+    ],
+    "extensions": [
+      ".JPG"
+    ],
+    "data": 256750309,
+    "ply": 1447027964,
+    "crc": "2d0a09ee",
+    "vertices": 5834784,
+    "phase": "train",
+    "known_ply_sha256": "16701d5e0630dfaca74f8794ed7ce2aa23fa922f87dc09a7e37484e8d3f82d5a"
+  },
+  "bicycle": {
+    "cfg": {
+      "eval": true,
+      "images": "images_4",
+      "resolution": 1,
+      "sh_degree": 3,
+      "white_background": false
+    },
+    "camera_sha256": "5f0ebcb6b33e415061a485ed9961fb277cf7e875586f0d82d88b746d9d9fd502",
+    "cfg_sha256": "647990d4a9d5217444c9ab87109d743d75be87b3977bd6fc5ba0ce9d77ef5918",
+    "roster_sha256": "b12cf72ab581d46f2c435a549704c2a041afef22c49ec9e0934fb76bb7ae19bf",
+    "count": 194,
+    "n_test": 25,
+    "n_train": 169,
+    "dimensions": [
+      [
+        4946,
+        3286
+      ]
+    ],
+    "extensions": [
+      ".JPG"
+    ],
+    "data": 225313122,
+    "ply": 1520726124,
+    "crc": "ebf2474a",
+    "vertices": 6131954,
+    "phase": "train"
+  },
+  "counter": {
+    "cfg": {
+      "eval": true,
+      "images": "images_2",
+      "resolution": 1,
+      "sh_degree": 3,
+      "white_background": false
+    },
+    "camera_sha256": "b14b030b1537bf61724b8e36f64f33c8457715b825d1cc360c40b1bb971de433",
+    "cfg_sha256": "dbc6ddc21cfda82bb8c6bac19cfd244533db54eb17c3761e2b28acdfda609676",
+    "roster_sha256": "cb121c29b317b50ba7fc54758aa1100c705747cb0de5cd9dc8fb884ffff9eb4e",
+    "count": 240,
+    "n_test": 30,
+    "n_train": 210,
+    "dimensions": [
+      [
+        3115,
+        2076
+      ]
+    ],
+    "extensions": [
+      ".JPG"
+    ],
+    "data": 319622230,
+    "ply": 303294620,
+    "crc": "f324e3ad",
+    "vertices": 1222956,
+    "phase": "train"
+  },
+  "kitchen": {
+    "cfg": {
+      "eval": true,
+      "images": "images_2",
+      "resolution": 1,
+      "sh_degree": 3,
+      "white_background": false
+    },
+    "camera_sha256": "f628894cb0f438539f88346e026dda2d6181d9da72d4500f9bc56d2ba621a85f",
+    "cfg_sha256": "35a290aa44123bf34f172c43bbc55496d983382f13a1209f53db2373f7f5520e",
+    "roster_sha256": "01383fafcb6db7fb98efc9ed851629045aee55e49c48e5a290dd712ba8ec9cf6",
+    "count": 279,
+    "n_test": 35,
+    "n_train": 244,
+    "dimensions": [
+      [
+        3115,
+        2078
+      ]
+    ],
+    "extensions": [
+      ".JPG"
+    ],
+    "data": 431017720,
+    "ply": 459380612,
+    "crc": "84ed81c5",
+    "vertices": 1852335,
+    "phase": "train"
+  },
+  "room": {
+    "cfg": {
+      "eval": true,
+      "images": "images_2",
+      "resolution": 1,
+      "sh_degree": 3,
+      "white_background": false
+    },
+    "camera_sha256": "84fcccbd3ae4ea6754bcb7838149a418b3a62275549a67a3e7a7afc5d2f83f45",
+    "cfg_sha256": "7c537fbc45a24934aa43b5fa249c18ecd36deba92cf8029c18f41d7e5d960085",
+    "roster_sha256": "7f7b7519a276110bc786f79424557790064d2f0357adea17d6131b5902a92cc4",
+    "count": 311,
+    "n_test": 39,
+    "n_train": 272,
+    "dimensions": [
+      [
+        3114,
+        2075
+      ]
+    ],
+    "extensions": [
+      ".JPG"
+    ],
+    "data": 336018507,
+    "ply": 395158780,
+    "crc": "1a63439c",
+    "vertices": 1593376,
+    "phase": "dev",
+    "known_ply_sha256": "7db92776b7ee8818866c00de62e1102dde344b5e83abf107e20accd88e2d9201"
+  },
+  "bonsai": {
+    "cfg": {
+      "eval": true,
+      "images": "images_2",
+      "resolution": 1,
+      "sh_degree": 3,
+      "white_background": false
+    },
+    "camera_sha256": "41e623748141d5b1a292c2bcafbf9e897a3876f90c11a14618e9ac6190b05af3",
+    "cfg_sha256": "5a557dd442a4127b7531afe0b6ffee1e3a9aa14e2be667271f73f0b2e9f8bbcc",
+    "roster_sha256": "12245cd54fdbeebbfabe9fcd58b17b7457c44b237b3e665fb870e8dac31217b1",
+    "count": 292,
+    "n_test": 37,
+    "n_train": 255,
+    "dimensions": [
+      [
+        3118,
+        2078
+      ]
+    ],
+    "extensions": [
+      ".JPG"
+    ],
+    "data": 372967249,
+    "ply": 308716644,
+    "crc": "3088ffa4",
+    "vertices": 1244819,
+    "phase": "final"
+  },
+  "stump": {
+    "cfg": {
+      "eval": true,
+      "images": "images_4",
+      "resolution": 1,
+      "sh_degree": 3,
+      "white_background": false
+    },
+    "camera_sha256": "3b42c72e8dbdf920852f40d6a40039c6374650a115bd58bd2f68ccb6312ddba7",
+    "cfg_sha256": "a3bdf8638def42b4a049264e17d13718a98065175ff24e864a7f494354c7ecf8",
+    "roster_sha256": "cc2ac45027a0abdb98bb6ab1ee1eeddf101e4332cb3fd6175875247e951d24e1",
+    "count": 125,
+    "n_test": 16,
+    "n_train": 109,
+    "dimensions": [
+      [
+        4978,
+        3300
+      ]
+    ],
+    "extensions": [
+      ".JPG"
+    ],
+    "data": 139279997,
+    "ply": 1230527188,
+    "crc": "7a844976",
+    "vertices": 4961797,
+    "phase": "final"
+  }
+}
