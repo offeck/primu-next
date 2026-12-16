@@ -8,23 +8,26 @@ We study how training views help predict errors in novel views rendered with 3D 
 
 [Working paper](PAPER.md) · [Benchmark coverage](BENCHMARKS.md) · [Cost and robustness analysis](analyze.py)
 
-**Does combining training observations hide useful information about where a new render will be wrong?** We tested this question on all nine Mip-NeRF 360 scenes. Keeping eight ranked observations per Gaussian reduced mean AUSE by **25.9%** relative to our reproduction of PRIMU*. The improvement held in every scene and in 34 of 36 calibration folds.
+**Both ways of adding eight directional residuals improved RGB error ranking on all 21 scenes.** Pooling the residuals into one map captured most of the gain. Keeping eight separate maps did better on 14 scenes, with the clearest advantage on LF.
 
-## Compact extension
+## Compact comparison: 21 scenes
 
-The [nine-scene ablation](EXTENSION.md) found that adding just eight weighted residual maps reduced mean AUSE from 0.3944 to 0.2846 and improved 35 of 36 calibration folds. The [13, 14 and 21 map experiment](benchmark/compact/README.md) tests whether pooling these residuals loses information across three datasets. The 14-map model adds their weighted sum to PRIMU*. The 21-map model keeps all eight contributions separate.
+All three predictors share a reconstruction, calibration pixels and scoring cameras within each scene. The 13-map predictor is our directional PRIMU* reference. The 14-map model adds a weighted sum. The 21-map model adds each contribution separately. Lower AUSE means better ranking of pixel errors.
 
-### Preliminary compact results
+| Dataset and target | PRIMU* (13) | Pooled (14) | Separate (21) | Scenes favoring 21 over 14 |
+|---|---:|---:|---:|---:|
+| Mip-NeRF 360 RGB | 0.3940 | 0.2965 | **0.2854** | 7/9 |
+| LLFF RGB | 0.2785 | 0.2105 | **0.2098** | 3/8 |
+| LF RGB | 0.2520 | 0.1912 | **0.1777** | 4/4 |
+| LF depth, provisional | 0.1279 | **0.1237** | 0.1341 | 0/4 |
 
-| Scene and target | PRIMU* (13) AUSE ↓ | Pooled (14) AUSE ↓ | Separate (21) AUSE ↓ |
-|---|---:|---:|---:|
-| LLFF Fern RGB | 0.2324 | **0.1881** | 0.2027 |
-| LF Africa RGB | 0.3176 | 0.2454 | **0.2284** |
-| LF Africa depth | 0.2072 | **0.2051** | 0.2117 |
+Relative to 13 maps, separate residuals lowered mean RGB AUSE by 27.6%, 24.7% and 29.5%, respectively. Against the pooled control, the reductions were 3.7%, 0.4% and 7.1%. On LLFF, removing Horns reverses the mean advantage. On LF depth, pooling beat separate residuals in every fold. We still need to verify depth scale and alignment for the reconstructed LF inputs.
 
-[Scene measurements and regressor timings](results/compact_partial.csv) cover two of 21 planned scenes. The depth comparison is provisional pending a check of reference alignment. These rows are individual scenes. The nine-scene results below come from an earlier experiment with its own matched baseline.
+[Compact study and timing](benchmark/compact/README.md) · [Scene scores](results/compact.csv) · [297 fits](data/compact_folds.csv) · [Separate Africa calibration study](benchmark/multical/README.md)
 
-## Main results
+The [earlier nine-scene ablation](EXTENSION.md) measured 0.3944 → 0.2846 and improved 35 of 36 folds. The compact run also improved 35 of 36 Mip-NeRF 360 folds against its own 13-map baseline. Keep these runs and the original experiment below separate.
+
+## Original nine-scene results
 
 Each method uses the same frozen public reconstruction and gradient boosting settings. Each fold fits one predictor on all pixels of one held-out image. We repeat with four different calibration images per scene. Lower AUSE indicates better ranking of pixel errors. Higher Pearson correlation indicates closer linear agreement between predicted uncertainty and actual RGB error.
 

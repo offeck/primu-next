@@ -13,7 +13,7 @@ This follow-up reran all methods on the same reconstructions and calibration spl
 | Context plus separate errors | 45 | 0.2931 | 0.3846 | 4.49 | 2.35 |
 | Both opacity conventions and means | 63 | 0.2879 | 0.3896 | 5.83 | 2.86 |
 
-The 21-map model reduced AUSE by 27.8% and improved it on all nine scenes. It won four direct scene comparisons against 63 maps. Treehill illustrates the sensitivity to feature choice. AUSE was .3410 for PRIMU*, .2936 for 21 maps and .3443 for 45 maps. The 45-map model won six of nine comparisons against the matched 38-map pooling control. Testing the 13 original features plus one pooled error would isolate pooling in the lightweight model.
+The 21-map model reduced AUSE by 27.8% and improved it on all nine scenes. It won four direct scene comparisons against 63 maps. Treehill illustrates the sensitivity to feature choice. AUSE was .3410 for PRIMU*, .2936 for 21 maps and .3443 for 45 maps. The 45-map model won six of nine comparisons against the matched 38-map pooling control. The [compact follow-up](benchmark/compact/README.md) tests the lightweight pooled control directly. Separate errors beat pooling in 7/9 Mip-NeRF 360 scenes, 3/8 LLFF scenes and 4/4 LF scenes for RGB.
 
 All 4,248 overlapping prediction hashes changed between the two runs despite matching labels. Changes in scene-level AUSE ranged from −.0129 to +.0109, exceeding the average gap between 21 and 63 maps. The source of this variation remains unresolved. Times measure CPU regressor wall time only. GPU feature construction and file access are excluded.
 

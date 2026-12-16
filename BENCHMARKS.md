@@ -1,17 +1,29 @@
 # Benchmark ledger
 
-Snapshot on 15 December 2026. A submitted experiment has no score until its results pass validation. See [the working paper](PAPER.md) for completed comparisons. Reference protocols come from [PRIMU v2](https://arxiv.org/html/2508.02443v2) and the [authors' reproducibility notes](https://github.com/Thomas-Gottwald/PRIMU#reproducing-the-paper-results).
+Snapshot on 16 December 2026. A submitted experiment has no score until its results pass validation. See [the working paper](PAPER.md) for completed comparisons. Reference protocols come from [PRIMU v2](https://arxiv.org/html/2508.02443v2) and the [authors' reproducibility notes](https://github.com/Thomas-Gottwald/PRIMU#reproducing-the-paper-results).
 
 | Paper tables | Population and outcome | Evidence here | Missing for a full row |
 |---|---|---|---|
-| 1 | Mip-NeRF 360 RGB, nine scenes | Four methods complete. Nine scenes complete in the nine-arm follow-up. | Verify checkpoint and calibration correspondence. Measure our own PSNR, SSIM, LPIPS on the frozen reconstruction. |
-| 1 | LLFF RGB, eight scenes | Horns pilot complete with automatic 1600-pixel width cap | Seven more scenes and verified splits |
-| 1, 2 | LF RGB and depth, four scenes | Basket pilot complete with full training views and half resolution | Three more scenes and depth alignment checks |
-| 3 | LF and eleven TUM scenes, full scene and object, RGB and depth | [Africa full-view calibration pilot](benchmark/multical/README.md) completed. No comparable aggregate. | Gaussian Grouping reconstructions, camera indices, valid-depth masks, object IDs, linear and boosted regressors, single and joint calibration |
+| 1 | Mip-NeRF 360 RGB, nine scenes | Original and nine-arm studies complete. [Compact comparison](benchmark/compact/README.md) complete on 9/9 scenes. | Verify checkpoint and calibration correspondence. Measure our own PSNR, SSIM, LPIPS on the frozen reconstruction. |
+| 1 | LLFF RGB, eight scenes | Compact RGB complete on 8/8 scenes; Fern has three folds. Every-eighth split checked against saved rosters. | Independent comparison with original COLMAP IDs and paper settings |
+| 1, 2 | LF RGB and depth, four scenes | Compact RGB and provisional depth complete on 4/4 scenes, full training views and half resolution | Verify reconstructed LF inputs, depth scale and pixel alignment |
+| 3 | LF and eleven TUM scenes, full scene and object, RGB and depth | [Africa full-view calibration pilot](benchmark/multical/README.md) completed with all 14 calibration subsets and 224 camera scores. No comparable aggregate. | Gaussian Grouping reconstructions, camera indices, valid-depth masks, object IDs, linear and boosted regressors, single and joint calibration |
 | 4, 5 | Feature subsets for full scenes and objects | Separate Mip-NeRF ablations only | Reproduce 13, 9a–c and 6a–c controls in their settings |
 | 6 | Mip-NeRF 360 active view selection | Paired Counter pilot complete, hybrid comparison complete | Eight remaining scenes, repeated seeds and final PSNR, SSIM and LPIPS |
 | 7 | Background-only evaluation | Pending | Matched background labels and calibration views |
 | 8 | Cross-scene transfer | Earlier exploratory transfer tests use a different protocol | Match source and target scene pairs, masks, calibration, targets and depth units |
+
+## Matched LF depth results (provisional)
+
+All four scenes use a fresh reconstruction per scene with three matched regressors. The numbers below describe prediction of depth error. Keep these separate from Table 2 until reference alignment and scale are confirmed.
+
+| Maps | AUSE (lower) | Pearson (higher) |
+|---|---:|---:|
+| PRIMU*, 13 | .1279 | .7319 |
+| Pooled, 14 | .1237 | .7462 |
+| Separate, 21 | .1341 | .7161 |
+
+[Scene measurements](results/compact.csv) include all-valid-pixel sensitivity checks. The single-scene [joint calibration study](benchmark/multical/README.md) uses a separate reconstruction and model family.
 
 ## Published reference values
 
